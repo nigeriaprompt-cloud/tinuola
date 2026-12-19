@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinuola Group of Schools</title>
+  <meta name="description" content="Tinuola Group of Schools: nurturing young minds with strong academics, good character and a love of learning.">
+  <meta name="theme-color" content="#14284b">
+  <style>
+    :root {
+      --navy: #14284b;
+      --navy-2: #1d3868;
+      --gold: #d9a21b;
+      --gold-soft: #fbf1d3;
+      --ink: #1b2437;
+      --muted: #5d6a82;
+      --bg: #fbfaf6;
+      --card: #ffffff;
+      --line: #e8e4d8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--navy); }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 620px; }
+
+    /* header */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(251,250,246,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Georgia, serif; font-weight: 700; color: var(--navy); font-size: 1.1rem; }
+    .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
+    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--muted); }
+    nav a:hover { color: var(--navy); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
+
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 12px; border: 2px solid transparent; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.gold { background: var(--gold); color: var(--navy); }
+    .btn.ghost { border-color: rgba(255,255,255,.5); color: #fff; }
+    .btn.navy { background: var(--navy); color: #fff; }
+    nav .btn { padding: 8px 16px; color: var(--navy); }
+
+    /* hero */
+    .hero { background: radial-gradient(circle at 85% 20%, var(--navy-2), var(--navy) 60%); color: #fff; padding: 96px 0 88px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(217,162,27,.18); }
+    .hero h1 { font-size: clamp(2.3rem, 7vw, 4rem); max-width: 14ch; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 1.15rem; color: #d6deee; max-width: 540px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    /* cards */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 32px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .card .icon { width: 46px; height: 46px; border-radius: 12px; background: var(--gold-soft); display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.2rem; color: var(--navy); }
+    .card p { color: var(--muted); margin: 0; font-size: .97rem; }
+
+    .about { display: grid; gap: 36px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .quote { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 32px; font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.4; }
+    .quote small { display: block; margin-top: 14px; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; }
+
+    .alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .prep { background: var(--gold-soft); border: 1px solid #efdca0; border-radius: var(--radius); padding: 34px; display: grid; gap: 20px; grid-template-columns: 1fr auto; align-items: center; }
+    .prep h2 { margin-bottom: .3em; }
+    .prep p { margin: 0; color: #5a4a14; }
+    .tag { display: inline-block; background: var(--navy); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; letter-spacing: .05em; }
+
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; color: var(--muted); }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 800; margin-bottom: 12px; }
+    .steps strong { display: block; color: var(--navy); margin-bottom: 4px; font-size: 1.05rem; }
+
+    .contact-box { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 28px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .contact-box h2 { color: #fff; }
+    .contact-box p { color: #d6deee; }
+    .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .contact-list li { background: rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; }
+    .contact-list b { display: block; color: var(--gold); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      section { padding: 52px 0; }
+      .menu-btn { display: block; }
+      nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--line); }
+      nav ul.open { display: flex; }
+      nav li a { display: block; padding: 12px 0; }
+      .about, .prep, .contact-box { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top"><span class="mark">T</span> Tinuola Group of Schools</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#levels">Our Schools</a></li>
+          <li><a href="#why">Why Tinuola</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a class="btn gold" href="#contact">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Welcome to Tinuola Group of Schools</p>
+        <h1>Raising bright minds with <span>strong character.</span></h1>
+        <p>A caring school family where every child is known, challenged and encouraged to become the best version of themselves.</p>
+        <div class="cta">
+          <a class="btn gold" href="#admissions">Start admission</a>
+          <a class="btn ghost" href="#about">Learn more</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>A school that puts the child first</h2>
+          <p class="lead">At Tinuola Group of Schools, we believe every child can succeed when learning is joyful, discipline is fair and teachers genuinely care.</p>
+          <p class="lead">We work closely with parents to build academic confidence, good manners and a sense of responsibility that lasts well beyond the classroom.</p>
+        </div>
+        <div class="quote">
+          “Education is not only about passing exams. It is about shaping people who will serve their community well.”
+          <small>Our belief</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">Our schools</p>
+        <h2>A path from the first day to graduation</h2>
+        <p class="lead">Each stage is designed to build on the one before it.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🧸</div>
+            <h3>Nursery</h3>
+            <p>A warm, play-based start where little ones build language, curiosity and social skills.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📚</div>
+            <h3>Primary</h3>
+            <p>Solid foundations in literacy, numeracy and science, with plenty of creativity and sport.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🎓</div>
+            <h3>Secondary</h3>
+            <p>Focused teaching and mentoring that prepares students for WAEC, NECO and the next chapter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <p class="eyebrow">Why Tinuola</p>
+        <h2>What parents can expect</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">✅</div>
+            <h3>Academic excellence</h3>
+            <p>Clear syllabus coverage, regular assessments and feedback that shows exactly where to improve.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Character and values</h3>
+            <p>Honesty, respect and responsibility are taught every day, not just on assembly mornings.</p>
+          </div>
+          <div class="card">
+            <div class="icon">👩🏽‍🏫</div>
+            <h3>Dedicated teachers</h3>
+            <p>Teachers who know each pupil by name and who partner with parents.</p>
+          </div>
+          <div class="card">
+            <div class="icon">💻</div>
+            <h3>Learning with technology</h3>
+            <p>Digital tools that support classroom learning and give students more practice at home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="prep">
+          <div>
+            <span class="tag">COMING SOON</span>
+            <h2>Online WAEC &amp; NECO practice portal</h2>
+            <p>Students will log in, practise timed past-question style tests, review answers and see how they rank in the school.</p>
+          </div>
+          <a class="btn navy" href="#contact">Ask about it</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions">
+      <div class="wrap">
+        <p class="eyebrow">Admissions</p>
+        <h2>Joining us is simple</h2>
+        <p class="lead">Four easy steps to become part of the Tinuola family.</p>
+        <ol class="steps">
+          <li><strong>Enquire</strong>Contact the school office to tell us about your child.</li>
+          <li><strong>Visit</strong>Come and see the school and meet our team.</li>
+          <li><strong>Assessment</strong>A friendly entrance assessment to place your child correctly.</li>
+          <li><strong>Enrol</strong>Complete registration and welcome your child to school.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="alt">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <h2>Come and see us</h2>
+            <p>We would love to meet you and answer your questions about admissions, fees and school life.</p>
+            <a class="btn gold" href="#top">Back to top</a>
+          </div>
+          <ul class="contact-list">
+            <li><b>Address</b>School address will be added here</li>
+            <li><b>Phone</b>Phone number will be added here</li>
+            <li><b>Email</b>Email address will be added here</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Tinuola Group of Schools. All rights reserved. · Test page</div>
+  </footer>
+
+  <script>
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('menu');
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+    });
+  </script>
+</body>
+</html>
