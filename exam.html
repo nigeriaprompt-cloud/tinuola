@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice test | Tinuola Student Portal</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f3d26">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <link rel="stylesheet" href="assets/css/exam.css">
+</head>
+<body class="portal-app">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="dashboard.html"><img src="assets/logo.png" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
+      <div class="who-nav">
+        <span class="timer" id="timer" hidden role="timer" aria-live="off"><svg class="i"><use href="#i-clock"/></svg><span id="time">00:00</span></span>
+        <a class="link-btn" id="leave" href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="preview-bar" role="note">Preview: sample questions only. Real tests start once the portal goes live.</div>
+  <div class="alert" id="alert" role="alert" hidden></div>
+
+  <main class="wrap exam-page">
+
+    <!-- 1. Setup -->
+    <section id="setup" class="card setup">
+      <p class="eyebrow" id="setup-exam">Practice</p>
+      <h1>Set up your test</h1>
+      <fieldset>
+        <legend>Subjects</legend>
+        <div class="chips-pick" id="subjects"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Mode</legend>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="mode" value="practice" checked><span><b>Practice</b>No timer. Take your time.</span></label>
+          <label class="mode"><input type="radio" name="mode" value="mock"><span><b>Mock exam</b>Timed, like the real thing.</span></label>
+        </div>
+      </fieldset>
+      <p class="muted" id="setup-sum"></p>
+      <button class="btn green" id="start" type="button">Start test <svg class="i"><use href="#i-arrow"/></svg></button>
+    </section>
+
+    <!-- 2. Test -->
+    <div id="test" class="test" hidden>
+      <section class="card qcard" aria-live="polite">
+        <div class="qtop">
+          <span class="qnum" id="qnum"></span>
+          <span class="qsub" id="qsub"></span>
+          <button class="flag" id="flag" type="button" aria-pressed="false"><svg class="i"><use href="#i-flag"/></svg><span>Flag</span></button>
+        </div>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
+      </section>
+
+      <aside class="card nav" aria-label="Question navigator">
+        <h3>Questions</h3>
+        <div class="grid" id="grid"></div>
+        <ul class="key"><li><i class="k k-done"></i>Answered</li><li><i class="k k-flag"></i>Flagged</li><li><i class="k"></i>Not answered</li></ul>
+        <button class="btn gold" id="submit" type="button">Submit test</button>
+      </aside>
+
+      <div class="actions">
+        <button class="btn ghost-dark" id="prev" type="button">Back</button>
+        <button class="btn green" id="next" type="button">Next <svg class="i"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 3. Finished -->
+    <section id="done" class="card finished" hidden>
+      <div class="ring" id="ring"><div><b id="score-pct">0%</b><span id="score-line"></span></div></div>
+      <h1 id="done-title">Test finished</h1>
+      <p class="muted" id="done-sub"></p>
+      <ul class="list" id="by-subject"></ul>
+      <div class="cta-row">
+        <button class="btn green" id="review-btn" type="button">Review answers</button>
+        <a class="btn ghost-dark" href="dashboard.html">Back to dashboard</a>
+      </div>
+      <ol class="review" id="review" hidden></ol>
+    </section>
+
+  </main>
+
+  <dialog id="confirm" class="dialog">
+    <form method="dialog">
+      <h3>Submit your test?</h3>
+      <p id="confirm-text"></p>
+      <div class="cta-row">
+        <button class="btn ghost-dark" value="no">Keep going</button>
+        <button class="btn green" value="yes">Submit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/portal-data.js"></script>
+  <script src="assets/js/exam.js" defer></script>
+</body>
+</html>

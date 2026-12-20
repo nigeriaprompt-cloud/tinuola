@@ -24,9 +24,9 @@ Read this first if you are picking the project up. Update the status column and 
 | 1 | Supabase schema, security rules, setup guide | Done |
 | 1b | Split inline CSS/JS into shared files (`assets/css`, `assets/js`) | Done |
 | 2 | Supabase connection and real login (student ID + password, forced first password change, staff sign-in) | Waiting for project URL and anon key |
-| 3 | Student dashboard (greeting, open test to resume, recent scores, courses) | Not started |
-| 4 | Exam picker and CBT screen (timer from server clock, question navigator, flag, tab-leave warning) | Not started |
-| 5 | Results and review page (score, per-subject breakdown, right answers and explanations) | Not started |
+| 3 | Student dashboard (`dashboard.html`) | Built with placeholder data. Needs Task 2 to show real data |
+| 4 | Exam picker and CBT screen (`exam.html`: setup, timer, navigator, flag, submit, basic result and review) | Built with placeholder questions. Needs Task 2 for server timer, marking and saving |
+| 5 | Results and review page (saved results history, review of past tests) | Basic result and review already shown at the end of `exam.html`. A separate saved-results page is not started |
 | 6 | Digital skills: course list, lesson pages, lesson quizzes, progress | Not started |
 | 7 | Certificates (issued by a database function, printable page with a code) | Not started |
 | 8 | Admin and teacher area: create students (Edge Function), question bank editor, limit teachers to their own classes | Not started |
@@ -38,7 +38,14 @@ Read this first if you are picking the project up. Update the status column and 
 - Real phone number, email and street address for the contact section on the home page.
 - Real questions written by teachers (WAEC/NECO/JAMB past questions are copyrighted). The 10 `[SAMPLE]` questions must be deleted before real students start.
 
+## How the placeholder screens work
+
+- Sample data lives in `assets/js/portal-data.js` (`window.TIC_DEMO`). Every screen reads from it. In Task 2, replace it with Supabase calls and keep the shape of the data.
+- `assets/js/exam.js` contains the demo marking. In the live portal the browser must **never** receive correct answers during a test. Use the functions in `supabase/README.md` (`start_attempt`, `get_attempt_questions`, `save_answer`, `submit_attempt`, `get_attempt_review`) and the server clock for the timer.
+- Class-name warning: do not reuse generic class names such as `.done`, `.flag`, `.card` outside their screen. Several collided with each other once already.
+- The `[hidden]` attribute is forced to `display: none` in `portal.css`; use it to switch screens.
+
 ## Next up
 
-1. Get the Supabase URL and anon key, then build Task 2.
-2. While waiting: Task 3 and Task 4 screens can be designed with placeholder data.
+1. Get the Supabase URL and anon key, then build Task 2 (login, forced password change, staff sign-in, wiring the screens above to real data).
+2. While waiting: Task 6 (digital skills courses and lessons) can be built with placeholder data the same way.

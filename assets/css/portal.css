@@ -1,5 +1,6 @@
 /* Portal screens (dashboard, exam, results). Loads after site.css. */
 .portal-app { background: var(--bg); }
+[hidden] { display: none !important; }
 .portal-app section { padding: 0; }
 .portal-app header { position: sticky; }
 .portal-app .bar { gap: 12px; }
