@@ -53,6 +53,9 @@
 .row .fill { height: 100%; width: 0; background: var(--green-2); border-radius: 99px; transition: width .9s ease-out; }
 .row .fill.low { background: #c47a1a; }
 .empty { color: var(--muted); margin: 0; }
+.more { margin: 18px 0 0; }
+.more a { font-weight: 700; color: var(--green-2); text-decoration: none; }
+.more a:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
   .stats, .paths { grid-template-columns: repeat(2, 1fr); }

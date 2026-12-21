@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson | Tinuola Student Portal</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f3d26">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <link rel="stylesheet" href="assets/css/skills.css">
+</head>
+<body class="portal-app">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="dashboard.html"><img src="assets/logo.png" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
+      <div class="who-nav">
+        <a class="link-btn" href="skills.html">All courses</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="preview-bar" role="note">Preview: sample lessons only. Your progress is saved in this browser until login goes live.</div>
+
+  <main class="wrap lesson-page" id="page" hidden>
+    <div class="lesson-main">
+      <a class="back" href="skills.html">&larr; All courses</a>
+      <p class="eyebrow" id="l-course"></p>
+      <h1 id="l-title"></h1>
+      <p class="sub" id="l-meta"></p>
+
+      <article class="l-body" id="l-body"></article>
+      <p class="l-tip" id="l-tip"></p>
+
+      <section class="l-quiz" aria-labelledby="q-h">
+        <h2 id="q-h">Check your understanding</h2>
+        <div id="q-list"></div>
+        <p class="q-msg" id="q-msg" role="status"></p>
+        <div class="cta-row left">
+          <button class="btn green" id="q-check" type="button">Check answers</button>
+          <a class="btn gold" id="q-next" href="#" hidden>Next lesson <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="lesson-side" aria-label="Lessons in this course">
+      <details id="side" open>
+        <summary id="side-sum">Lessons</summary>
+        <div class="side-bar"><div class="side-fill" id="side-fill"></div></div>
+        <ol id="side-list"></ol>
+      </details>
+    </aside>
+  </main>
+
+  <main class="wrap sk-page" id="missing" hidden>
+    <h1>Lesson not found</h1>
+    <p class="sub">That lesson does not exist.</p>
+    <a class="btn green" href="skills.html">Back to courses</a>
+  </main>
+
+  <script src="assets/js/skills-data.js"></script>
+  <script src="assets/js/lesson.js" defer></script>
+</body>
+</html>

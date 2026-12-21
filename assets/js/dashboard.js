@@ -1,6 +1,12 @@
 // Dashboard screen. Reads window.TIC_DEMO (placeholder data) from portal-data.js.
 (function () {
   var d = window.TIC_DEMO;
+  // Courses and progress come from the skills data (same source as skills.html).
+  if (window.TIC_SKILLS) {
+    d.courses = window.TIC_SKILLS.courses.map(function (c) {
+      return { title: c.title, done: window.TIC_SKILLS.doneList(c.id).length, lessons: c.lessons.length };
+    });
+  }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Small safe element builder: text always goes in as text, never as HTML.

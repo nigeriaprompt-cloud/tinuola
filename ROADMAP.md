@@ -27,7 +27,7 @@ Read this first if you are picking the project up. Update the status column and 
 | 3 | Student dashboard (`dashboard.html`) | Built with placeholder data. Needs Task 2 to show real data |
 | 4 | Exam picker and CBT screen (`exam.html`: setup, timer, navigator, flag, submit, basic result and review) | Built with placeholder questions. Needs Task 2 for server timer, marking and saving |
 | 5 | Results and review page (saved results history, review of past tests) | Basic result and review already shown at the end of `exam.html`. A separate saved-results page is not started |
-| 6 | Digital skills: course list, lesson pages, lesson quizzes, progress | Not started |
+| 6 | Digital skills (`skills.html` course list, `lesson.html` lesson + quiz, sidebar, progress) | Built with 3 sample courses x 4 lessons. Progress is saved in the browser only (localStorage). Needs Task 2 to save to Supabase |
 | 7 | Certificates (issued by a database function, printable page with a code) | Not started |
 | 8 | Admin and teacher area: create students (Edge Function), question bank editor, limit teachers to their own classes | Not started |
 | 9 | Polish: motion pass, performance check, SEO and link previews for new pages, 404 page | Not started |
@@ -42,10 +42,13 @@ Read this first if you are picking the project up. Update the status column and 
 
 - Sample data lives in `assets/js/portal-data.js` (`window.TIC_DEMO`). Every screen reads from it. In Task 2, replace it with Supabase calls and keep the shape of the data.
 - `assets/js/exam.js` contains the demo marking. In the live portal the browser must **never** receive correct answers during a test. Use the functions in `supabase/README.md` (`start_attempt`, `get_attempt_questions`, `save_answer`, `submit_attempt`, `get_attempt_review`) and the server clock for the timer.
+- Skills data lives in `assets/js/skills-data.js` (`window.TIC_SKILLS`: courses, lessons, quiz, plus demo progress helpers `doneList`, `markDone`, `find`, `nextIndex`). In Task 2, keep these function names but back them with the `courses`, `lessons` and `lesson_progress` tables. The lesson address is `lesson.html?c=<course id>&n=<lesson number from 1>`; both values are validated before use.
+- The sample lessons were written for this demo. Teachers should replace them with the school's real course content.
 - Class-name warning: do not reuse generic class names such as `.done`, `.flag`, `.card` outside their screen. Several collided with each other once already.
 - The `[hidden]` attribute is forced to `display: none` in `portal.css`; use it to switch screens.
 
 ## Next up
 
 1. Get the Supabase URL and anon key, then build Task 2 (login, forced password change, staff sign-in, wiring the screens above to real data).
-2. While waiting: Task 6 (digital skills courses and lessons) can be built with placeholder data the same way.
+2. While waiting: Task 7 (certificate page: printable, with a verification code) can be built with placeholder data. A course is complete when every lesson in `TIC_SKILLS.doneList(courseId)` is done. The skills page already says "certificate (coming soon)".
+3. Gotcha: `portal.css` has `.portal-app section { padding: 0 }`. Any card built on a `<section>` needs a selector that beats it, such as `.portal-app .my-card`. This caused invisible-padding bugs three times.
