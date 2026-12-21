@@ -63,6 +63,7 @@
       $('timer').hidden = false;
       tick = setInterval(updateTimer, 500); updateTimer();
     }
+    $('tprog').hidden = false;
     buildGrid(); render(); show('test');
   });
 
@@ -86,6 +87,8 @@
     });
   }
   function paintGrid() {
+    var n = answers.filter(function (a) { return a != null; }).length;
+    $('tprog-fill').style.transform = 'scaleX(' + (n / qs.length) + ')';
     Array.prototype.forEach.call($('grid').children, function (b, i) {
       b.className = (answers[i] != null ? 'is-done ' : '') + (flags[i] ? 'is-flagged ' : '') + (i === idx ? 'is-cur' : '');
       if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
@@ -154,7 +157,7 @@
   function finish(timeUp) {
     if (!running) return;
     running = false; clearInterval(tick);
-    $('timer').hidden = true; $('alert').hidden = true;
+    $('timer').hidden = true; $('alert').hidden = true; $('tprog').hidden = true;
     var score = 0, by = {};
     qs.forEach(function (q, i) {
       by[q.s] = by[q.s] || { ok: 0, n: 0 };

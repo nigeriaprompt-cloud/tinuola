@@ -72,7 +72,7 @@ nav .btn { padding: 9px 18px; color: #1d2a12; }
 .f1 { left: 2%; top: 8%; transform: translateZ(90px); }
 .f2 { right: 0; top: 30%; transform: translateZ(140px); animation-delay: -1.6s; }
 .f3 { left: 6%; bottom: 8%; transform: translateZ(110px); animation-delay: -3.2s; }
-@keyframes bob { 0%,100% { margin-top: 0; } 50% { margin-top: -12px; } }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 
 /* exams */
 .exams { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); margin-top: 38px; perspective: 1000px; }
@@ -184,3 +184,24 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: .9rem; text-align
 .btn.ghost-dark { border-color: var(--line); color: var(--green); background: #fff; }
 .skills-cta { margin-top: 30px; }
 .login label small { font-weight: 400; color: var(--muted); }
+
+/* smoother, cheaper rendering and navigation */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+header { view-transition-name: site-header; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .18s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .28s ease-out both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* buttons: light sweep on hover, pressed state */
+.btn { position: relative; overflow: hidden; }
+.btn.gold::after, .btn.green::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s; pointer-events: none; }
+.btn.gold:hover::after, .btn.green:hover::after { transform: translateX(120%); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn[disabled]::after { display: none; }
+.btn:focus-visible { outline: 3px solid rgba(245,207,18,.85); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .btn.gold::after, .btn.green::after { display: none; } }

@@ -29,8 +29,8 @@
 
   // Resume card
   var a = d.activeAttempt;
-  if (a) {
-    byId('resume').hidden = false;
+  if (!a) byId('resume').hidden = true;
+  else {
     byId('resume-title').textContent = a.exam + ' ' + a.mode.toLowerCase();
     byId('resume-sub').textContent = a.answered + ' of ' + a.total + ' answered \u00b7 ' + a.minutesLeft + ' min left';
     requestAnimationFrame(function () { byId('resume-fill').style.width = pct(a.answered, a.total) + '%'; });
@@ -42,12 +42,12 @@
   var best = tests ? Math.max.apply(null, d.recent.map(function (r) { return pct(r.score, r.total); })) : 0;
   var lessons = d.courses.reduce(function (s, c) { return s + c.done; }, 0);
   var tiles = [[tests, 'Tests taken'], [avg + '%', 'Average score'], [best + '%', 'Best score'], [lessons, 'Lessons done']];
-  var stats = byId('stats');
-  tiles.forEach(function (t) {
-    var s = el('div', 'stat');
-    s.appendChild(el('b', null, t[0]));
-    s.appendChild(el('span', null, t[1]));
-    stats.appendChild(s);
+  byId('hs-avg').textContent = avg + '%';
+  byId('hs-les').textContent = lessons;
+  var cells = byId('stats').children;
+  tiles.forEach(function (t, i) {
+    cells[i].firstChild.textContent = t[0];
+    cells[i].lastChild.textContent = t[1];
   });
 
   // A row with a progress bar, used by both lists

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/portal.css">
   <link rel="stylesheet" href="assets/css/exam.css">
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="portal-app">
 
@@ -23,7 +24,7 @@
 
   <header>
     <div class="wrap bar">
-      <a class="logo" href="dashboard.html"><img src="assets/logo.png" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
+      <a class="logo" href="dashboard.html"><img src="assets/logo-96.webp" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
       <div class="who-nav">
         <span class="timer" id="timer" hidden role="timer" aria-live="off"><svg class="i"><use href="#i-clock"/></svg><span id="time">00:00</span></span>
         <a class="link-btn" id="leave" href="dashboard.html">Dashboard</a>
@@ -56,6 +57,7 @@
     </section>
 
     <!-- 2. Test -->
+    <div class="test-prog" id="tprog" hidden><div id="tprog-fill"></div></div>
     <div id="test" class="test" hidden>
       <section class="card qcard" aria-live="polite">
         <div class="qtop">

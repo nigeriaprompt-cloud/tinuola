@@ -11,17 +11,19 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/portal.css">
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="portal-app">
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   </svg>
 
   <header>
     <div class="wrap bar">
-      <a class="logo" href="dashboard.html"><img src="assets/logo.png" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
+      <a class="logo" href="dashboard.html"><img src="assets/logo-96.webp" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
       <div class="who-nav">
         <a class="link-btn" href="index.html">Home</a>
         <span class="avatar" id="avatar" aria-hidden="true">T</span>
@@ -33,30 +35,46 @@
 
   <main class="wrap dash">
 
-    <div>
-      <h1 id="hello">Welcome</h1>
-      <p class="sub" id="who"></p>
+    <div class="hero-card" data-tilt="9">
+      <div class="hero-text">
+        <p class="pill"><svg class="i"><use href="#i-spark"/></svg>Student portal</p>
+        <h1 id="hello">Welcome</h1>
+        <p class="sub" id="who">&nbsp;</p>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hs-scene">
+          <div class="hs-glow"></div>
+          <div class="hs-coin"><img src="assets/logo-192.webp" alt="" width="132" height="132" decoding="async"><img src="assets/logo-192.webp" alt="" width="132" height="132" decoding="async"></div>
+          <div class="hs-float hs-a"><b id="hs-avg">&ndash;</b><span>Average score</span></div>
+          <div class="hs-float hs-b"><b id="hs-les">&ndash;</b><span>Lessons done</span></div>
+        </div>
+      </div>
     </div>
 
-    <div class="resume" id="resume" hidden>
+    <div class="resume" id="resume">
       <div>
         <p class="pill"><svg class="i"><use href="#i-clock"/></svg>Test in progress</p>
-        <h2 id="resume-title"></h2>
-        <p id="resume-sub"></p>
+        <h2 id="resume-title">Your test</h2>
+        <p id="resume-sub">Loading&hellip;</p>
         <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="resume-fill"></div></div>
       </div>
-      <a class="btn gold" href="exam.html">Continue test <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn green" href="exam.html">Continue test <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
 
-    <div class="stats" id="stats" aria-label="Your summary"></div>
+    <div class="stats" id="stats" aria-label="Your summary">
+      <div class="stat tilt" data-tilt="7"><b>&ndash;</b><span>Tests taken</span></div>
+      <div class="stat tilt" data-tilt="7"><b>&ndash;</b><span>Average score</span></div>
+      <div class="stat tilt" data-tilt="7"><b>&ndash;</b><span>Best score</span></div>
+      <div class="stat tilt" data-tilt="7"><b>&ndash;</b><span>Lessons done</span></div>
+    </div>
 
     <div>
       <h2>Start practising</h2>
       <div class="paths">
-        <a class="path" href="exam.html?exam=waec"><span class="tag">WAEC</span><small>Past-question style tests</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="path" href="exam.html?exam=neco"><span class="tag">NECO</span><small>Timed mock exams</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="path" href="exam.html?exam=jamb"><span class="tag">JAMB</span><small>UTME CBT practice</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="path" href="skills.html"><span class="tag">Skills</span><small>Digital skills courses</small><span class="go">Browse <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="path tilt" data-tilt="7" href="exam.html?exam=waec"><span class="tag">WAEC</span><small>Past-question style tests</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="path tilt" data-tilt="7" href="exam.html?exam=neco"><span class="tag">NECO</span><small>Timed mock exams</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="path tilt" data-tilt="7" href="exam.html?exam=jamb"><span class="tag">JAMB</span><small>UTME CBT practice</small><span class="go">Start <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="path tilt" data-tilt="7" href="skills.html"><span class="tag">Skills</span><small>Digital skills courses</small><span class="go">Browse <svg class="i"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
 
@@ -76,6 +94,7 @@
 
   <script src="assets/js/portal-data.js"></script>
   <script src="assets/js/skills-data.js"></script>
-  <script src="assets/js/dashboard.js" defer></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/motion.js" defer></script>
 </body>
 </html>

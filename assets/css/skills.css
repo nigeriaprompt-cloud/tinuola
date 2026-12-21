@@ -5,10 +5,9 @@
 .sk-page .sub { color: var(--muted); margin: 8px 0 0; max-width: 620px; }
 
 /* course cards */
-.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; perspective: 1100px; }
-.sk-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; transform-style: preserve-3d; }
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sk-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; }
 .sk-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold-soft); }
-.sk-card:hover, .sk-card:focus-within { transform: rotateX(4deg) rotateY(-5deg) translateY(-6px); box-shadow: var(--shadow); }
 .sk-card > * { position: relative; z-index: 1; }
 .sk-level { align-self: flex-start; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--green); color: var(--gold); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
 .sk-card h2 { font-size: 1.4rem; color: var(--green); margin: 0 0 6px; }
@@ -86,6 +85,6 @@
   .cta-row.left .btn { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sk-card:hover, .sk-card:focus-within, .q-opt:hover { transform: none; }
+  .q-opt:hover { transform: none; }
   .sk-fill, .side-fill { transition: none; }
 }

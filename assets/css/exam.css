@@ -20,6 +20,8 @@
 fieldset { border: 0; padding: 0; margin: 0; }
 legend { font-weight: 800; margin-bottom: 10px; }
 .chips-pick, .modes { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips-pick { min-height: 100px; align-content: flex-start; }
+#setup-sum { min-height: 1.6em; margin: 0; }
 .chips-pick label, .mode { cursor: pointer; position: relative; }
 .chips-pick input, .mode input { position: absolute; opacity: 0; pointer-events: none; }
 .chips-pick span { display: inline-block; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 700; background: #fbfbf8; transition: background .2s, transform .2s; }

@@ -16,7 +16,8 @@
     var pct = Math.round((done / total) * 100);
     var mins = c.lessons.reduce(function (s, l) { return s + l.mins; }, 0);
 
-    var card = el('article', 'sk-card');
+    var card = el('article', 'sk-card tilt');
+    card.setAttribute('data-tilt', '7');
     card.appendChild(el('span', 'sk-level', c.level));
     card.appendChild(el('h2', null, c.title));
     card.appendChild(el('p', null, c.blurb));

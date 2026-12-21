@@ -31,7 +31,7 @@ Read this first if you are picking the project up. Update the status column and 
 | 7 | Certificates (`certificate.html`: list, locked state, sample preview, earned certificate with editable name, print or save as one A4 landscape page) | Built with placeholder data. The date is today and the code is generated in the browser, so it proves nothing yet. Needs Task 7b |
 | 7b | Real certificates: database function issues one per student and course with a stored code; public page to verify a code | Not started (after Task 2) |
 | 8 | Admin and teacher area: create students (Edge Function), question bank editor, limit teachers to their own classes | Not started |
-| 9 | Polish: motion pass, performance check, SEO and link previews for new pages, 404 page | Not started |
+| 9 | Speed and polish pass | Done (first round, see "Performance and motion notes"). Still open: a manifest with 512px icon for installing as an app, a Content-Security-Policy once Supabase is connected, and a re-check on the live Vercel site |
 
 ## Open access (no login) while Task 2 is pending
 
@@ -41,6 +41,19 @@ By request, every page opens directly with no login: `dashboard.html`, `exam.htm
 - The switch is `var OPEN_ACCESS = true;` in `assets/js/site.js`.
 - **When Task 2 lands:** set `OPEN_ACCESS = false`, change the nav and hero buttons back to "Student login", make the form sign in with Supabase, and add a session check at the top of each portal page that redirects to `index.html#login` when there is none. Remove the "Preview" bars at the same time.
 - Do not put anything private on these pages before that.
+
+## Performance and motion notes
+
+Measured on a throttled phone (slow 3G-like network, 4x slower CPU, cold cache), pages went from about 190 KB to about 60 KB (before compression), loading roughly 40% faster, and the dashboard layout-shift score from 0.64 to 0. Keep it that way:
+
+- **Images:** the 148 KB `logo.png` is kept only as the master. Pages use `assets/logo-96.webp` (header, 7 KB), `logo-192.webp` (certificate, dashboard) and `logo-296.webp` (home coin, 28 KB). Always give images `width` and `height`.
+- **No layout jumps:** anything filled in by JavaScript must have its space reserved in the HTML or CSS (see the placeholder tiles in `dashboard.html`, and `min-height` on lists in `portal.css`). Check with the layout-shift score, not by eye.
+- **Only animate `transform`, `opacity` and `translate`.** Never animate `margin`, `top`, `width` or `height` (the home page floating cards used `margin-top` and were fixed).
+- **3D tilt:** `assets/js/motion.js` (about 1 KB). Add `data-tilt="7"` and class `tilt` to a card. For a scene with several layers, put `data-tilt` on the container and use `var(--rx)` and `var(--ry)` in CSS (see `.hero-card` and `.hs-scene`). It switches itself off on touch screens and for visitors who prefer reduced motion. Every new animation needs a `prefers-reduced-motion` off switch.
+- **Page transitions:** `@view-transition` in `site.css` fades between pages in browsers that support it. Pages also prefetch on hover through `speculationrules` (Chrome and Edge only; others ignore it).
+- **`vercel.json`:** security headers on every page, images cached 1 week, CSS and JS cached 10 minutes (so a fix shows up quickly). It cannot be tested locally; after the next deploy, check the response headers in the browser's network tab. If you replace an image, give it a new file name.
+- **`404.html`** is served automatically by Vercel for unknown addresses.
+- Copy note: the home page no longer says "Log in" in the headline while login is off. Put login wording back with Task 2.
 
 ## Things that must come from the school
 
