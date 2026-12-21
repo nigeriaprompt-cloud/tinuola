@@ -57,7 +57,7 @@ Measured on a throttled phone (slow 3G-like network, 4x slower CPU, cold cache),
 
 ## Things that must come from the school
 
-- Supabase **Project URL** and **anon (publishable) key** (README Step 6). Needed before Task 2.
+- ~~Supabase Project URL and anon (publishable) key~~ Received 21 Dec 2026 and saved in `assets/js/config.js`. The build session's network could not reach Supabase, so the connection and whether `supabase/schema.sql` was run on that project are **not yet verified**.
 - ~~Real phone number, email and street address~~ Done on 21 Dec 2026: copied from https://tinuola.sch.ng/ into the home page contact box and admissions section (form fee, open classes, form download link). The school should confirm these are still correct. Not found on that site and still needed: proprietor/principal names, school history, office hours.
 - Note: tinuola.sch.ng already has its own student portal (https://tinuola.sch.ng/secondary/students/student_login.php). Decide whether the new portal replaces it or sits beside it before Task 2.
 - Real questions written by teachers (WAEC/NECO/JAMB past questions are copyrighted). The 10 `[SAMPLE]` questions must be deleted before real students start.
