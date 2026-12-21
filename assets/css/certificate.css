@@ -1,0 +1,67 @@
+/* Certificate screens. Loads after site.css, portal.css and skills.css. */
+.cert-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cert-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+.cert-row h2 { margin: 0; font-size: 1.15rem; color: var(--green); }
+.cert-row p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.cert-row .btn { padding: 12px 20px; }
+.cert-badge { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-right: 8px; background: #eceadd; color: var(--muted); }
+.cert-badge.earned { background: var(--green); color: var(--gold); }
+.btn.ghost-dark { border-color: var(--line); color: var(--green); background: #fff; }
+
+.cert-page { padding: 24px 20px 72px; display: grid; gap: 20px; }
+.cert-tools { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; justify-content: space-between; }
+.cert-tools .back { margin: 0; }
+.cert-name { display: grid; gap: 4px; flex: 1 1 260px; max-width: 380px; }
+.cert-name label { font-weight: 700; font-size: .85rem; color: var(--muted); }
+.cert-name input { font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; min-height: 46px; }
+.cert-name input:focus-visible { outline: 3px solid rgba(245,207,18,.85); outline-offset: 1px; border-color: var(--green); }
+.muted { color: var(--muted); font-size: .88rem; margin: 0; }
+
+/* The certificate is a fixed 1.414 : 1 (A4 landscape) sheet that scales down on small screens */
+.cert-stage { perspective: 1400px; container-type: inline-size; }
+.cert { aspect-ratio: 297 / 210; width: 100%; background: #fffdf5; border-radius: 10px; padding: 2.2cqw; box-shadow: 0 30px 60px -28px rgba(15,61,38,.55); transform-style: preserve-3d; animation: cert-in .8s ease-out both; position: relative; overflow: hidden; }
+.cert::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: cert-shine 1.6s .5s ease-out forwards; pointer-events: none; }
+@keyframes cert-in { from { opacity: 0; transform: rotateX(14deg) translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes cert-shine { to { transform: translateX(120%); } }
+.cert-border { height: 100%; border: .5cqw solid var(--green); outline: .15cqw solid var(--gold); outline-offset: -1.2cqw; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2cqw 4cqw; position: relative; font-size: 1.1cqw; line-height: 1.22; }
+.cert-logo { width: 6cqw; height: 6cqw; object-fit: contain; flex: none; }
+.cert-school { margin: .6em 0 0; font-family: Georgia, serif; font-weight: 700; font-size: 2.6em; color: var(--green); letter-spacing: .02em; }
+.cert-town { margin: 0; font-size: 1em; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
+.cert-title { font-family: Georgia, serif; font-size: 3.6em; margin: .5em 0 .4em; color: var(--ink); line-height: 1.1; }
+.cert-line { margin: .25em 0; font-size: 1.25em; color: var(--muted); }
+.cert-student { font-family: Georgia, serif; font-style: italic; font-size: 3.4em; margin: .1em 0 .15em; color: var(--green); border-bottom: .12em solid var(--gold); padding: 0 1em .05em; max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
+.cert-course { font-family: Georgia, serif; font-weight: 700; font-size: 2.3em; margin: .1em 0; color: var(--ink); }
+.cert-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; width: 100%; margin-top: 1.4em; gap: 1em; }
+.cert-foot > div { display: grid; gap: .2em; }
+.cert-foot span { font-weight: 700; font-size: 1.2em; border-bottom: 1px solid var(--ink); padding-bottom: .25em; margin: 0 2em; min-height: 1.6em; }
+.cert-foot .sign { font-family: Georgia, serif; font-style: italic; color: var(--green); }
+.cert-foot small { color: var(--muted); font-size: .9em; letter-spacing: .08em; text-transform: uppercase; }
+.cert-seal { width: 5.4em; height: 5.4em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbe66a, var(--gold) 60%, #c9a300); color: var(--green); display: grid; place-items: center; font-weight: 800; font-family: Georgia, serif; font-size: 1.5em; box-shadow: 0 .3em .8em rgba(0,0,0,.25); border: .2em double var(--green); }
+.cert-code { margin: 1.2em 0 0; font-size: .95em; color: var(--muted); }
+.cert-code b { color: var(--ink); letter-spacing: .06em; }
+.cert-watermark { position: absolute; inset: 0; display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700; font-size: 14cqw; color: rgba(15,61,38,.08); transform: rotate(-18deg); pointer-events: none; letter-spacing: .1em; }
+.cert-watermark[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .cert-page { padding: 16px 16px 56px; }
+  .cert-row { grid-template-columns: 1fr; }
+  .cert-row .btn { justify-content: center; }
+  .cert-tools .btn { width: 100%; justify-content: center; }
+  .cert-foot span { margin: 0 .5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert, .cert::after { animation: none; }
+  .cert::after { display: none; }
+}
+
+/* Printing: only the certificate, one landscape A4 page, with colours kept */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  .no-print, header, .preview-bar { display: none !important; }
+  html, body, .portal-app { background: #fff !important; }
+  .cert-page { padding: 0; margin: 0; max-width: none; display: block; }
+  .cert-stage { perspective: none; }
+  .cert { width: 297mm; height: 210mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; padding: 7mm; animation: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cert::after { display: none; }
+  .cert-border { font-size: 3.25mm; }
+}

@@ -18,6 +18,8 @@
 .sk-fill { height: 100%; width: 0; background: var(--green-2); border-radius: 99px; transition: width .9s ease-out; }
 .sk-pct { font-size: .84rem; color: var(--muted); margin-bottom: 18px !important; }
 .sk-card .btn { margin-top: auto; justify-content: center; }
+.sk-review { align-self: center; margin-top: 12px; font-weight: 700; font-size: .9rem; color: var(--green-2); text-decoration: none; padding: 8px; }
+.sk-review:hover { text-decoration: underline; }
 
 /* lesson layout */
 .lesson-page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding: 28px 20px 80px; align-items: start; }

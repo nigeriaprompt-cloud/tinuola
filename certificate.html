@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificates | Tinuola Student Portal</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f3d26">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <link rel="stylesheet" href="assets/css/skills.css">
+  <link rel="stylesheet" href="assets/css/certificate.css">
+</head>
+<body class="portal-app">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="no-print">
+    <div class="wrap bar">
+      <a class="logo" href="dashboard.html"><img src="assets/logo.png" alt="Tinuola International College logo" width="46" height="46"><span class="name">Tinuola<small>Student portal</small></span></a>
+      <div class="who-nav">
+        <a class="link-btn" href="skills.html">Courses</a>
+        <a class="link-btn" href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="preview-bar no-print" role="note">Preview: sample certificates only. Real certificates with a verifiable code arrive once login goes live.</div>
+
+  <!-- All certificates -->
+  <main class="wrap sk-page" id="list" hidden>
+    <div>
+      <p class="eyebrow">Certificates</p>
+      <h1>Your certificates</h1>
+      <p class="sub">Finish every lesson in a course to unlock its certificate.</p>
+    </div>
+    <ul class="cert-rows" id="cert-rows"></ul>
+  </main>
+
+  <!-- Locked -->
+  <main class="wrap sk-page" id="locked" hidden>
+    <div>
+      <p class="eyebrow">Certificate locked</p>
+      <h1 id="lk-title"></h1>
+      <p class="sub" id="lk-sub"></p>
+    </div>
+    <div class="cta-row left">
+      <a class="btn green" id="lk-continue" href="skills.html">Continue course <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost-dark" id="lk-preview" href="#">Preview a sample certificate</a>
+    </div>
+  </main>
+
+  <!-- One certificate -->
+  <main class="wrap cert-page" id="view" hidden>
+    <div class="cert-tools no-print">
+      <a class="back" href="certificate.html">&larr; All certificates</a>
+      <div class="cert-name">
+        <label for="name">Name on certificate</label>
+        <input id="name" type="text" maxlength="60" autocomplete="name">
+      </div>
+      <button class="btn green" id="print" type="button">Print or save as PDF</button>
+    </div>
+
+    <div class="cert-stage">
+      <article class="cert" id="cert" aria-label="Certificate of completion">
+        <div class="cert-border">
+          <div class="cert-watermark" id="wm" hidden>SAMPLE</div>
+          <img class="cert-logo" src="assets/logo.png" alt="" width="88" height="88">
+          <p class="cert-school">Tinuola International College</p>
+          <p class="cert-town">Ado-Ekiti</p>
+          <h1 class="cert-title">Certificate of Completion</h1>
+          <p class="cert-line">This is to certify that</p>
+          <p class="cert-student" id="c-name"></p>
+          <p class="cert-line">has successfully completed the digital skills course</p>
+          <p class="cert-course" id="c-course"></p>
+          <p class="cert-line" id="c-detail"></p>
+          <div class="cert-foot">
+            <div><span id="c-date"></span><small>Date</small></div>
+            <div class="cert-seal" aria-hidden="true">TIC</div>
+            <div><span class="sign">Principal</span><small>Signature</small></div>
+          </div>
+          <p class="cert-code">Certificate code: <b id="c-code"></b></p>
+        </div>
+      </article>
+    </div>
+    <p class="muted no-print" id="demo-note">The date is today's date and the code is a sample. Once the portal is live, the school issues certificates from the database with a code that anyone can verify.</p>
+  </main>
+
+  <main class="wrap sk-page" id="missing" hidden>
+    <h1>Certificate not found</h1>
+    <p class="sub">That course does not exist.</p>
+    <a class="btn green" href="certificate.html">Back to certificates</a>
+  </main>
+
+  <script src="assets/js/portal-data.js"></script>
+  <script src="assets/js/skills-data.js"></script>
+  <script src="assets/js/certificate.js" defer></script>
+</body>
+</html>

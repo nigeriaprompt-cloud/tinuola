@@ -27,13 +27,21 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(poin
   stage.addEventListener('pointerleave', function () { scene.style.transform = ''; });
 }
 
-// portal login preview (no real accounts yet)
+// Portal doorway. While OPEN_ACCESS is true there is no login: the form just opens the chosen page.
+// When real login exists (Task 2), set this to false and check the Supabase session instead.
+var OPEN_ACCESS = true;
 document.getElementById('loginForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var note = document.getElementById('note');
-  var id = document.getElementById('sid').value.trim();
-  var go = document.getElementById('go').value;
-  note.className = 'note ok';
-  note.textContent = id ? 'Preview: ' + go + ' practice will open here once the portal is live.' : 'Preview only. Enter any ID to see how it feels.';
-  if (!id) note.className = 'note';
+  var dest = document.getElementById('go').value;
+  // Only ever go to a page of this site: the value comes from our own list, but check anyway.
+  var allowed = /^(dashboard|skills|certificate)\.html$|^exam\.html\?exam=(waec|neco|jamb)$/;
+  if (OPEN_ACCESS && allowed.test(dest)) {
+    note.className = 'note ok';
+    note.textContent = 'Opening\u2026';
+    window.location.href = dest;
+  } else {
+    note.className = 'note';
+    note.textContent = 'Login is not open yet.';
+  }
 });

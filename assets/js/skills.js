@@ -33,8 +33,9 @@
     card.appendChild(track);
     card.appendChild(el('p', 'sk-pct', done + ' of ' + total + ' lessons done'));
 
-    var a = el('a', 'btn green', done === 0 ? 'Start course ' : done === total ? 'Review course ' : 'Continue ');
-    a.href = 'lesson.html?c=' + encodeURIComponent(c.id) + '&n=' + (S.nextIndex(c) + 1);
+    var finished = done === total;
+    var a = el('a', 'btn green', finished ? 'View certificate ' : done === 0 ? 'Start course ' : 'Continue ');
+    a.href = finished ? 'certificate.html?c=' + encodeURIComponent(c.id) : 'lesson.html?c=' + encodeURIComponent(c.id) + '&n=' + (S.nextIndex(c) + 1);
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'i');
     var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
@@ -42,6 +43,11 @@
     svg.appendChild(use);
     a.appendChild(svg);
     card.appendChild(a);
+    if (finished) {
+      var r = el('a', 'sk-review', 'Review lessons');
+      r.href = 'lesson.html?c=' + encodeURIComponent(c.id) + '&n=1';
+      card.appendChild(r);
+    }
 
     box.appendChild(card);
     requestAnimationFrame(function () { fill.style.width = pct + '%'; });

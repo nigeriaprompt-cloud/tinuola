@@ -95,8 +95,8 @@
 
   var next = $('q-next');
   var isLast = idx === total - 1;
-  next.href = isLast ? 'skills.html' : 'lesson.html?c=' + encodeURIComponent(course.id) + '&n=' + (n + 1);
-  next.textContent = isLast ? 'Finish course ' : 'Next lesson ';
+  next.href = isLast ? 'certificate.html?c=' + encodeURIComponent(course.id) : 'lesson.html?c=' + encodeURIComponent(course.id) + '&n=' + (n + 1);
+  next.textContent = isLast ? 'Get my certificate ' : 'Next lesson ';
   next.appendChild(icon('i-arrow'));
 
   // If this lesson was already completed, let the student move on straight away.
@@ -115,7 +115,7 @@
     if (wrong === 0) {
       S.markDone(course.id, idx);
       paintSidebar();
-      setMsg(isLast ? 'All correct. You finished the course!' : 'All correct. Lesson complete!', 'ok');
+      setMsg(isLast ? 'All correct. You finished the course! Your certificate is ready.' : 'All correct. Lesson complete!', 'ok');
       next.hidden = false;
       next.focus();
     } else {

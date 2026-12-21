@@ -57,7 +57,7 @@
           <li><a href="#skills">Digital skills</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#admissions">Admissions</a></li>
-          <li><a class="btn gold" href="#login"><svg class="i"><use href="#i-lock"/></svg>Student login</a></li>
+          <li><a class="btn gold" href="dashboard.html"><svg class="i"><use href="#i-arrow"/></svg>Open portal</a></li>
         </ul>
       </nav>
     </div>
@@ -72,7 +72,7 @@
           <h1>Log in. Practise. <span>Pass.</span> Learn skills for life.</h1>
           <p class="sub">One portal where every Tinuola student can prepare for WAEC, NECO and JAMB and learn the digital skills the world is hiring for.</p>
           <div class="cta">
-            <a class="btn gold" href="#login"><svg class="i"><use href="#i-lock"/></svg>Student login</a>
+            <a class="btn gold" href="dashboard.html"><svg class="i"><use href="#i-arrow"/></svg>Open portal</a>
             <a class="btn ghost" href="#exams">See what you get <svg class="i"><use href="#i-arrow"/></svg></a>
           </div>
           <div class="chips"><span class="chip">WAEC</span><span class="chip">NECO</span><span class="chip">JAMB</span><span class="chip">DIGITAL SKILLS</span></div>
@@ -109,6 +109,7 @@
               <li><svg class="i"><use href="#i-check"/></svg>Instant marking and answer review</li>
               <li><svg class="i"><use href="#i-check"/></svg>Topic by topic practice</li>
             </ul>
+            <a class="exam-link" href="exam.html?exam=waec">Practise WAEC <svg class="i"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="exam rv">
             <span class="tag">NECO</span>
@@ -118,6 +119,7 @@
               <li><svg class="i"><use href="#i-check"/></svg>See where you are strong or weak</li>
               <li><svg class="i"><use href="#i-check"/></svg>Practise as often as you like</li>
             </ul>
+            <a class="exam-link" href="exam.html?exam=neco">Practise NECO <svg class="i"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="exam rv">
             <span class="tag">JAMB</span>
@@ -127,6 +129,7 @@
               <li><svg class="i"><use href="#i-check"/></svg>Score and ranking after every test</li>
               <li><svg class="i"><use href="#i-check"/></svg>Build speed and confidence</li>
             </ul>
+            <a class="exam-link" href="exam.html?exam=jamb">Practise JAMB <svg class="i"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
       </div>
@@ -137,7 +140,8 @@
         <div class="rv">
           <p class="eyebrow">Student portal</p>
           <h2>One login. Everything a student needs.</h2>
-          <p class="lead">Each student gets a personal account to take exams, learn digital skills and track their progress.</p>
+          <p class="lead">Each student will get a personal account to take exams, learn digital skills and track their progress. <strong>Login is switched off for now, so you can open the portal and try everything.</strong></p>
+          <div class="cta-links"><a class="btn green" href="dashboard.html">Dashboard</a><a class="btn ghost-dark" href="skills.html">Digital skills</a><a class="btn ghost-dark" href="certificate.html">Certificates</a></div>
           <ol class="steps">
             <li><span><strong>Log in</strong>Use your student ID and password from the school.</span></li>
             <li><span><strong>Choose your path</strong>WAEC, NECO, JAMB or a digital skills course.</span></li>
@@ -148,19 +152,19 @@
 
         <div class="mock rv">
           <div class="window">
-            <div class="win-top"><i></i><i></i><i></i><span>tinuola portal · preview</span></div>
+            <div class="win-top"><i></i><i></i><i></i><span>tinuola portal · open preview</span></div>
             <form class="login" id="loginForm" novalidate>
               <div class="who"><img src="assets/logo.png" alt="" width="48" height="48"><div><h3>Student login</h3><small>Tinuola International College</small></div></div>
-              <label for="sid">Student ID</label>
+              <label for="sid">Student ID <small>(optional for now)</small></label>
               <input type="text" id="sid" autocomplete="username" placeholder="e.g. TIC/2026/001">
-              <label for="pw">Password</label>
+              <label for="pw">Password <small>(optional for now)</small></label>
               <input type="password" id="pw" autocomplete="current-password" placeholder="Your password">
-              <label for="go">I want to practise</label>
+              <label for="go">Take me to</label>
               <select id="go">
-                <option>WAEC</option><option>NECO</option><option>JAMB (UTME)</option><option>Digital skills</option>
+                <option value="dashboard.html">My dashboard</option><option value="exam.html?exam=waec">WAEC practice</option><option value="exam.html?exam=neco">NECO practice</option><option value="exam.html?exam=jamb">JAMB (UTME) practice</option><option value="skills.html">Digital skills</option>
               </select>
-              <button class="btn green" type="submit" id="go-btn"><svg class="i"><use href="#i-lock"/></svg>Log in</button>
-              <p class="note" id="note" role="status">Preview only. The live portal opens soon.</p>
+              <button class="btn green" type="submit" id="go-btn"><svg class="i"><use href="#i-arrow"/></svg>Open portal</button>
+              <p class="note" id="note" role="status">No login needed for now. Choose where to go and press Open portal.</p>
             </form>
             <div class="mini">
               <div><b>3</b>Exam types</div>
@@ -189,6 +193,7 @@
           <div class="skill rv"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><h3>AI tools</h3><p>Use AI responsibly to research, learn and create.</p></div>
           <div class="skill rv"><div class="ic"><svg class="i"><use href="#i-globe"/></svg></div><h3>Online earning</h3><p>Freelancing and e-commerce basics for young people.</p></div>
         </div>
+        <p class="center rv skills-cta"><a class="btn green" href="skills.html">Start a course <svg class="i"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
