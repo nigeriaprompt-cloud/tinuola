@@ -58,7 +58,8 @@ Measured on a throttled phone (slow 3G-like network, 4x slower CPU, cold cache),
 ## Things that must come from the school
 
 - Supabase **Project URL** and **anon (publishable) key** (README Step 6). Needed before Task 2.
-- Real phone number, email and street address for the contact section on the home page.
+- ~~Real phone number, email and street address~~ Done on 21 Dec 2026: copied from https://tinuola.sch.ng/ into the home page contact box and admissions section (form fee, open classes, form download link). The school should confirm these are still correct. Not found on that site and still needed: proprietor/principal names, school history, office hours.
+- Note: tinuola.sch.ng already has its own student portal (https://tinuola.sch.ng/secondary/students/student_login.php). Decide whether the new portal replaces it or sits beside it before Task 2.
 - Real questions written by teachers (WAEC/NECO/JAMB past questions are copyrighted). The 10 `[SAMPLE]` questions must be deleted before real students start.
 
 ## How the placeholder screens work

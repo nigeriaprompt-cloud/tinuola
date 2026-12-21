@@ -139,6 +139,9 @@ input:focus, select:focus { outline: 3px solid rgba(245,207,18,.55); border-colo
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .contact-list li { background: rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; }
 .contact-list b { display: block; color: var(--gold); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.contact-list a { color: #fff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact-list a:hover { color: var(--gold); }
+.adm a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 footer { padding: 28px 0 40px; color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* scroll reveal (only when JS runs) */
